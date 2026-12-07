@@ -1,4 +1,4 @@
-"""Build the Market Pulse Pro data file (pro/data/pro.json).
+"""Build the Market Pulse Pro data file (data/pro.json).
 
 Reads the tracked universe (symbols and sectors) from data/stocks.json, downloads ~2 years of daily
 prices from Yahoo Finance's public chart endpoint, scores every stock and runs the walk-forward test.
@@ -246,7 +246,7 @@ out = {
         "universe_total_pct": round((eq_univ - 1) * 100, 1), "months_beat_spy": wins, "months": len(periods),
     },
 }
-(ROOT / "pro" / "data").mkdir(parents=True, exist_ok=True)
-json.dump(out, open(ROOT / "pro" / "data" / "pro.json", "w"), allow_nan=False)
+(ROOT / "data").mkdir(parents=True, exist_ok=True)
+json.dump(out, open(ROOT / "data" / "pro.json", "w"), allow_nan=False)
 print("as of", out["asof"], "| top 10:", [(s["symbol"], s["score"]) for s in stocks[:10]])
 print("backtest:", {k: v for k, v in out["backtest"].items() if k not in ("periods", "curve")})
