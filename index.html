@@ -34,7 +34,7 @@ nav.top .wrap{display:flex;align-items:center;gap:18px;padding:14px max(5vw,16px
 .brand{font-size:24px;line-height:1}.brand b{font-weight:400;font-style:italic;color:var(--green)}
 .tag{font-size:12px;border:1px solid var(--line2);border-radius:999px;padding:3px 11px;color:var(--mute)}
 .scroll{display:flex;gap:22px;overflow-x:auto;margin-left:auto;font-size:14px}
-.scroll a{color:var(--mute);text-decoration:none;white-space:nowrap;padding:6px 0;transition:color .2s}.scroll a:hover{color:var(--ink)}
+.scroll a{flex:none;color:var(--mute);text-decoration:none;white-space:nowrap;padding:6px 0;transition:color .2s}.scroll a:hover{color:var(--ink)}
 .hero{border-top:0;background:radial-gradient(1100px 520px at 78% -10%,rgba(79,209,161,.16),transparent 62%),radial-gradient(800px 400px at 0% 0%,rgba(255,255,255,.05),transparent 60%),var(--bg)}
 .hero-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end;margin-bottom:36px}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line2);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.015)}
@@ -93,12 +93,27 @@ tbody tr{cursor:pointer;transition:background .15s}tbody tr:hover{background:rgb
 .method .card h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:24px}
 footer{font-size:13px;line-height:1.7}
 .tip{position:absolute;pointer-events:none;background:#16161a;border:1px solid var(--line2);border-radius:10px;padding:7px 11px;font-size:12px;box-shadow:0 12px 32px rgba(0,0,0,.6);white-space:nowrap}
+.picks-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.picks-form label{display:grid;gap:6px;font-size:13px;color:var(--mute)}
+.picks-form input,.picks-form select{width:100%}
+.seg{display:flex;border:1px solid var(--line2);border-radius:12px;overflow:hidden;min-height:44px}
+.seg button{flex:1;all:unset;flex:1 1 0;text-align:center;cursor:pointer;font-size:14px;color:var(--mute);padding:10px 6px;transition:background .2s,color .2s}
+.seg button+button{border-left:1px solid var(--line2)}
+.seg button[aria-pressed=true]{background:rgba(79,209,161,.12);color:var(--ink)}
+.seg button:focus-visible{outline:1px solid var(--green);outline-offset:-2px}
+.picks-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line2);border-radius:16px;overflow:hidden;margin-bottom:16px;background:rgba(255,255,255,.015)}
+.picks-sum>div{padding:14px 18px;border-left:1px solid var(--line2)}.picks-sum>div:first-child{border-left:0}
+.picks-sum .num-big{font-size:clamp(26px,3vw,34px);line-height:1.1;display:block}.picks-sum span{font-size:13px;color:var(--mute)}
+#picksTbl td.l b{font-weight:600}
+#picksTbl .why{white-space:normal;color:#b9b7b1;font-size:13px;max-width:34ch}
+@media(max-width:900px){.picks-form,.picks-sum{grid-template-columns:repeat(2,minmax(0,1fr))}.picks-sum>div:nth-child(3){border-left:0}.picks-sum>div:nth-child(n+3){border-top:1px solid var(--line2)}}
 #loading{font-size:15px;color:var(--mute);padding:16px 0}
 @media(prefers-reduced-motion:no-preference){.rbar i,.meter i{transition:width 1s cubic-bezier(.2,.8,.2,1)}}
 @media(max-width:900px){.hero-top,.dd,.tr-grid,.method{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
   .ritem{grid-template-columns:1.6em minmax(0,1fr) 2.8em;gap:10px}.ritem .sc{grid-column:3;grid-row:1;font-size:32px}.ritem .barcell{grid-column:2/4;grid-row:2}
   .kpi{padding:12px}.scroll{margin-left:0;width:100%}
+  .picks-form{grid-template-columns:minmax(0,1fr)}
   table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}
   .stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start}
   .stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}
@@ -108,7 +123,7 @@ footer{font-size:13px;line-height:1.7}
 <body>
 <nav class="top"><div class="wrap">
   <span class="brand">Market Pulse <b>Pro</b></span><span class="tag">Preview · price-based model</span>
-  <div class="scroll"><a href="daily/">Daily recap</a><a href="#top10">Top 10</a><a href="#deep-dive">Deep dive</a><a href="#screener">Screener</a><a href="#track-record">Track record</a><a href="#method">Method</a></div>
+  <div class="scroll"><a href="daily/">Daily recap</a><a href="#top10">Top 10</a><a href="#your-picks">Your picks</a><a href="#deep-dive">Deep dive</a><a href="#screener">Screener</a><a href="#track-record">Track record</a><a href="#method">Method</a></div>
 </div></nav>
 
 <header class="hero band" id="top10"><div class="wrap">
@@ -127,6 +142,21 @@ footer{font-size:13px;line-height:1.7}
   <div class="rank" id="rank"><p id="loading">Loading scores…</p></div>
   <p class="mute" style="font-size:12px;margin-top:18px">*Simulated: picks made each month using only data available then. See Track record for caveats. Not investment advice.</p>
 </div></header>
+
+<section class="band" id="your-picks"><div class="wrap">
+  <div class="sechead"><div><h2>Your picks</h2><p class="mute">Tell it how much you're investing and how much risk you want. It builds a spread-out mix from this week's scores.</p></div></div>
+  <div class="picks-form">
+    <label>Amount to invest<input id="pAmt" type="number" inputmode="decimal" min="50" step="50" value="1000"></label>
+    <label>Risk style<div class="seg" role="group" aria-label="Risk style" id="pRisk">
+      <button type="button" data-v="steady" aria-pressed="false">Steady</button><button type="button" data-v="balanced" aria-pressed="true">Balanced</button><button type="button" data-v="aggressive" aria-pressed="false">Aggressive</button></div></label>
+    <label>Number of stocks<select id="pN"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>8</option></select></label>
+    <label>Shares<select id="pFrac"><option value="1">Fractional (most apps)</option><option value="0">Whole shares only</option></select></label>
+  </div>
+  <p class="mute" id="pStyleNote" style="font-size:14px;margin:-4px 0 18px"></p>
+  <div class="picks-sum" id="pSum"></div>
+  <table class="stack" id="picksTbl"><thead><tr><th class="l">Stock</th><th>Score</th><th>Price</th><th>Invest</th><th>Shares</th><th class="l">Why it's here</th></tr></thead><tbody id="pBody"></tbody></table>
+  <p class="note" style="margin-top:16px;font-size:14px"><b>How to use this:</b> treat it as a shortlist, not an order. Open each stock's deep dive and read up on the company before buying. Scores update every weekday; a common approach is to check once a month and replace any holding that falls below 50. Never invest money you'll need in the next few years. This is a model output for education, not personal investment advice.</p>
+</div></section>
 
 <section class="band" id="deep-dive"><div class="wrap">
   <div class="sechead">
@@ -225,7 +255,7 @@ async function load() {
     D = await res.json();
   } catch (e) { $('loading').textContent = "Couldn't load the scores. Refresh to try again."; return; }
   D.stocks.forEach((s) => (bySym[s.symbol] = s));
-  renderHero(); renderPick(); renderScreener(); renderTrack();
+  renderHero(); renderPicks(); renderPick(); renderScreener(); renderTrack();
   const h = location.hash.match(/^#stock-([a-z0-9-]+)$/);
   select(h && bySym[h[1].toUpperCase()] ? h[1].toUpperCase() : D.stocks[0].symbol, false);
 }
@@ -349,6 +379,53 @@ function drawBT() {
     { fmt: (v, full) => '$' + (full ? v.toFixed(2) : Math.round(v)) });
 }
 
+const STYLES = {
+  steady: { note: 'Steady favours calmer stocks: it skips anything with volatility above 32% and puts more money in the least bumpy picks.', key: (s) => 0.5 * s.score + 0.5 * s.risk, ok: (s) => s.volatility_pct <= 32, wt: (s) => 1 / s.volatility_pct },
+  balanced: { note: 'Balanced takes the highest overall scores and splits the money evenly.', key: (s) => s.score, ok: () => true, wt: () => 1 },
+  aggressive: { note: 'Aggressive leans on the strongest recent run-ups. Bigger swings both ways: expect drops of 20% or more at times.', key: (s) => 0.5 * s.score + 0.5 * s.momentum, ok: () => true, wt: () => 1 },
+};
+const money = (v, d = 2) => '$' + v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+let pRisk = 'balanced';
+try { const sv = JSON.parse(localStorage.getItem('mpp-picks') || '{}'); if (sv.amt) $('pAmt').value = sv.amt; if (STYLES[sv.risk]) pRisk = sv.risk; if (sv.n) $('pN').value = sv.n; if (sv.frac != null) $('pFrac').value = sv.frac; } catch (e) {}
+function renderPicks() {
+  if (!D) return;
+  document.querySelectorAll('#pRisk button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === pRisk)));
+  const st = STYLES[pRisk], n = +$('pN').value, frac = $('pFrac').value === '1';
+  const amt = Math.max(0, +$('pAmt').value || 0);
+  try { localStorage.setItem('mpp-picks', JSON.stringify({ amt, risk: pRisk, n, frac: frac ? '1' : '0' })); } catch (e) {}
+  $('pStyleNote').textContent = st.note;
+  if (amt < 50) { $('pSum').innerHTML = ''; $('pBody').innerHTML = '<tr><td class="l mute" colspan="6">Enter at least $50.</td></tr>'; return; }
+  const maxPerSector = n <= 4 ? 1 : 2, per = amt / n;
+  const pool = D.stocks.filter((s) => s.score >= 60 && s.above_200 && st.ok(s) && (frac || s.price <= per * 1.25)).sort((a, b) => st.key(b) - st.key(a));
+  const picks = [], secN = {};
+  for (const s of pool) { if (picks.length === n) break; if ((secN[s.sector] || 0) >= maxPerSector) continue; picks.push(s); secN[s.sector] = (secN[s.sector] || 0) + 1; }
+  if (!picks.length) { $('pSum').innerHTML = ''; $('pBody').innerHTML = '<tr><td class="l mute" colspan="6">No stocks fit these settings. Try fractional shares or a larger amount.</td></tr>'; return; }
+  const wsum = picks.reduce((a, s) => a + st.wt(s), 0);
+  let rows = picks.map((s) => { const target = (amt * st.wt(s)) / wsum; return { s, target, sh: frac ? Math.floor((target / s.price) * 1000) / 1000 : Math.floor(target / s.price) }; });
+  if (!frac) { // spend leftover cash on extra whole shares, best-ranked first, while it fits
+    let left = amt - rows.reduce((a, r) => a + r.sh * r.s.price, 0), added = true;
+    while (added) { added = false; for (const r of rows) if (r.s.price <= left) { r.sh++; left -= r.s.price; added = true; } }
+    rows = rows.filter((r) => r.sh > 0);
+  }
+  rows.forEach((r) => (r.cost = r.sh * r.s.price));
+  const spent = rows.reduce((a, r) => a + r.cost, 0), cash = amt - spent;
+  const avgScore = Math.round(rows.reduce((a, r) => a + r.s.score * r.cost, 0) / spent);
+  const vol = rows.reduce((a, r) => a + r.s.volatility_pct * r.cost, 0) / spent;
+  const worst = rows.reduce((a, r) => a + r.s.max_drawdown_6m_pct * r.cost, 0) / spent;
+  const secs = new Set(rows.map((r) => r.s.sector)).size;
+  $('pSum').innerHTML = `<div><span class="num-big num">${money(spent, 0)}</span><span>invested${cash >= 1 ? ` · ${money(cash, 0)} left as cash` : ''}</span></div>
+    <div><span class="num-big num">${avgScore}</span><span>average score</span></div>
+    <div><span class="num-big num">${rows.length} · ${secs}</span><span>stocks · sectors</span></div>
+    <div><span class="num-big num down">${money((amt * Math.abs(worst)) / 100, 0)}</span><span>typical bad stretch: their avg. worst drop in 6 months (${sgn(worst, 0)})</span></div>`;
+  $('pBody').innerHTML = rows.map((r) => `<tr data-s="${esc(r.s.symbol)}" tabindex="0">
+    <td class="l"><b>${esc(r.s.symbol)}</b> <span class="mute">${esc(r.s.name)}</span><br><span class="mute" style="font-size:12px">${esc(r.s.sector)}</span></td>
+    <td class="num"><b>${r.s.score}</b></td><td class="num">${money(r.s.price)}</td><td class="num">${money(r.cost)}</td>
+    <td class="num">${frac ? r.sh.toFixed(3) : r.sh}</td><td class="l why">${esc(r.s.positives[0] || r.s.rating + ' overall')}</td></tr>`).join('');
+}
+$('pRisk').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { pRisk = b.dataset.v; renderPicks(); } });
+['pAmt', 'pN', 'pFrac'].forEach((id) => $(id).addEventListener('input', renderPicks));
+$('pBody').addEventListener('click', (e) => { const r = e.target.closest('tr[data-s]'); if (r) select(r.dataset.s); });
+$('pBody').addEventListener('keydown', (e) => { const r = e.target.closest('tr[data-s]'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); select(r.dataset.s); } });
 $('rank').addEventListener('click', (e) => { const b = e.target.closest('.ritem'); if (b) select(b.dataset.s); });
 $('pick').addEventListener('change', (e) => select(e.target.value));
 $('tbody').addEventListener('click', (e) => { const r = e.target.closest('tr[data-s]'); if (r) select(r.dataset.s); });
